@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Carlos Estupiñán | Portfolio Ejecutivo - Control e Instrumentación</title>
+    <meta name="description" content="Portafolio profesional de Juan Carlos Estupiñán, Ingeniero Electrónico especialista en Control e Instrumentación para la industria Oil & Gas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0f14;
+            --accent-glow: #00e5ff;
+            --accent-teal: #00b4d8;
+            --accent-emerald: #00ff88;
+            --text-main: #e0e6ed;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(10, 15, 20, 0.7);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-teal);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-emerald);
+            bottom: -50px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 100px); }
+        }
+
+        /* Glass Container */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* Header / Hero */
+        .hero {
+            position: relative;
+            padding: 80px 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-teal), var(--accent-emerald));
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-glow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .hero .elevator-pitch {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-teal), #0077b6);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 180, 216, 0.4);
+        }
+
+        /* Section Layout */
+        section {
+            padding: 40px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--card-border);
+        }
+
+        .section-title span {
+            color: var(--accent-teal);
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* Profile & Value */
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(5px);
+            height: 100%;
+        }
+
+        .value-prop {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.05), rgba(0, 255, 136, 0.05));
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-prop::before {
+            content: '“';
+            position: absolute;
+            top: -20px;
+            right: 10px;
+            font-size: 8rem;
+            color: var(--card-border);
+            font-family: serif;
+        }
+
+        /* Experience Cards */
+        .exp-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-teal);
+            box-shadow: 0 0 10px var(--accent-teal);
+        }
+
+        .exp-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 25px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: var(--card-border);
+        }
+
+        .exp-item:last-child::after {
+            display: none;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .exp-role {
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .exp-company {
+            color: var(--accent-glow);
+            font-weight: 500;
+        }
+
+        .exp-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .achievements {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .achievements li {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+            color: var(--text-muted);
+        }
+
+        .achievements li::before {
+            content: '→';
+            color: var(--accent-emerald);
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+        }
+
+        /* Project Grid */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-teal);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-header i {
+            font-size: 2rem;
+            color: var(--accent-emerald);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .project-impact {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-border);
+            font-weight: 600;
+            color: var(--accent-glow);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-group {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+        }
+
+        .skill-group h4 {
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-bar-container {
+            width: 100%;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-teal), var(--accent-emerald));
+            border-radius: 3px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+
+        /* Visual Evidence Section */
+        .visual-suggestions {
+            background: rgba(0, 229, 255, 0.03);
+            border: 1px dashed var(--accent-teal);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 40px 20px; }
+            .grid { grid-template-columns: 1fr; }
+            .exp-header { flex-direction: column; gap: 5px; }
+        }
+
+        /* Floating Nav */
+        nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: 1px solid var(--card-border);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-glow);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav>
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#habilidades">Skills</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- HERO / PERFIL RESUMIDO -->
+        <section id="inicio" class="hero visible">
+            <div class="subtitle">Ingeniero Electrónico & Consultor</div>
+            <h1>Juan Carlos Estupiñán M.</h1>
+            <p class="elevator-pitch">
+                Liderazgo técnico en Control e Instrumentación con 16 años de trayectoria en la industria Oil & Gas. Experto en transformar diseños de alta complejidad en soluciones operativas eficientes mediante ingeniería de detalle y ejecución EPC.
+            </p>
+            <div class="social-links">
+                <a href="mailto:jcestupinan@example.com" class="btn btn-primary">Contactar Ahora</a>
+                <a href="#" class="btn" style="border: 1px solid var(--card-border);">Descargar CV PDF</a>
+            </div>
+        </section>
+
+        <!-- PROFILE & VALUE SYSTEM -->
+        <section id="perfil" class="grid">
+            <div class="profile-card">
+                <h3 class="section-title"><span>01.</span> Perfil Profesional</h3>
+                <p>Ingeniero Electrónico y Especialista en Control e Instrumentación Industrial con una trayectoria sólida en el sector Oil & Gas. Experto en el desarrollo integral de ingenierías conceptuales, básicas y de detalle, y gestión bajo modalidad EPC. Especializado en sistemas de control y electricidad para refinerías y plantas de gran escala, garantizando la transición exitosa de la fase constructiva al soporte en sitio con altos estándares de calidad.</p>
+            </div>
+            <div class="value-prop">
+                <h3 class="section-title"><span>02.</span> Propuesta de Valor</h3>
+                <p>Mi enfoque combina capacidad analítica con una ejecución técnica impecable para reducir retrabajos mediante diseños robustos. Diferenciado por mi visión multidisciplinaria (Electricidad, Control e I&C), facilito la integración de sistemas complejos. Mi valor radica en la optimización de procesos operativos y la implementación efectiva de tecnologías DCS/ESD (Foxboro, Triconex), asegurando eficiencia en costos y tiempos.</p>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experiencia">
+            <h3 class="section-title"><span>03.</span> Experiencia Profesional</h3>
+            
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-role">Ingeniero de Instrumentación y Control</div>
+                        <div class="exp-company">WOOD PLC (Hub Central EPP)</div>
+                    </div>
+                    <span class="exp-date">2021 – Presente</span>
+                </div>
+                <p>Servicios de ingeniería y soporte a la construcción para proyectos estratégicos de perforación y producción.</p>
+                <ul class="achievements">
+                    <li>Liderazgo técnico en sitio para la integración de sistemas, logrando una reducción del 15% en desviaciones de diseño.</li>
+                    <li>Optimización de flujos de aprobación de ingeniería, acelerando la validación de entregables críticos en un 20%.</li>
+                    <li>Auditoría técnica y resolución de conflictos multidisciplinarios para asegurar la integridad de activos.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tag">Smart Plant Instrumentation</span>
+                    <span class="tag">API Standards</span>
+                    <span class="tag">EPC Support</span>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-role">Ingeniero de Proyectos I&C</div>
+                        <div class="exp-company">WORLEY</div>
+                    </div>
+                    <span class="exp-date">2019 – 2021</span>
+                </div>
+                <p>Ejecución de contratos marco para Ecopetrol enfocados en ingeniería conceptual, básica y de detalle.</p>
+                <ul class="achievements">
+                    <li>Desarrollo de arquitecturas de control y protección para infraestructura crítica con 100% de cumplimiento normativo.</li>
+                    <li>Gestión de alta volumetría de entregables (150+ documentos) bajo cronogramas de entrega acelerados.</li>
+                    <li>Ahorro del 10% en costos de materiales mediante la optimización de selección tecnológica de sensores.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tag">AutoCAD</span>
+                    <span class="tag">DCS Architecture</span>
+                    <span class="tag">ISA Standards</span>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-role">Coordinador de Ingeniería / EPC</div>
+                        <div class="exp-company">ISMOCOL S.A.</div>
+                    </div>
+                    <span class="exp-date">2018 – 2019</span>
+                </div>
+                <p>Gestión técnica de la Planta de Estabilización de Condensados del CPF Cupiagua.</p>
+                <ul class="achievements">
+                    <li>Cumplimiento hitos RFSU (Ready for Start-Up) mediante una gestión rigurosa del comisionamiento.</li>
+                    <li>Reducción de 3 semanas en tiempos de procura técnica de instrumentos críticos mediante negociación proactiva.</li>
+                    <li>Liderazgo de cuadrillas técnicas para la resolución de interferencias de campo en tiempo real.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span class="tag">Commissioning</span>
+                    <span class="tag">High Pressure Inst.</span>
+                    <span class="tag">Procurement Support</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="proyectos">
+            <h3 class="section-title"><span>04.</span> Proyectos Destacados</h3>
+            <div class="grid">
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="icon">⚙️</i>
+                        <h4 class="project-title">Modernización de Hornos Etileno II</h4>
+                    </div>
+                    <p>Actualización integral de sistemas de salvaguarda y protección en la Refinería de Barrancabermeja.</p>
+                    <ul>
+                        <li><strong>Solución:</strong> Implementación de sistemas ESD avanzados bajo arquitectura SIL.</li>
+                    </ul>
+                    <div class="project-impact">Eliminación de paros no programados por fallas I&C.</div>
+                    <div class="tech-tags">
+                        <span class="tag">ESD</span> <span class="tag">Triconex</span> <span class="tag">SIL Compliance</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="icon">📊</i>
+                        <h4 class="project-title">Sistema de Monitoreo SAM/Well Manager</h4>
+                    </div>
+                    <p>Implementación de monitoreo remoto para 43 pozos activos en el Campo Casabe.</p>
+                    <ul>
+                        <li><strong>Solución:</strong> Configuración e instalación de sistemas de telemetría y adquisición de datos.</li>
+                    </ul>
+                    <div class="project-impact">Visibilidad remota en tiempo real del 100% de los pozos.</div>
+                    <div class="tech-tags">
+                        <span class="tag">Telemetría</span> <span class="tag">Well Manager</span> <span class="tag">SCADA</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="icon">🏭</i>
+                        <h4 class="project-title">Planta de Estabilización Cupiagua</h4>
+                    </div>
+                    <p>Diseño y construcción de instrumentación de proceso para procesamiento de condensados.</p>
+                    <ul>
+                        <li><strong>Solución:</strong> Ingeniería de detalle completa y soporte a la puesta en marcha.</li>
+                    </ul>
+                    <div class="project-impact">Operación estable sin incidentes desde el arranque.</div>
+                    <div class="tech-tags">
+                        <span class="tag">SPI</span> <span class="tag">Lazo de Control</span> <span class="tag">EPC</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS & EDUCATION -->
+        <section id="habilidades">
+            <h3 class="section-title"><span>05.</span> Competencias Técnicas</h3>
+            <div class="skills-container">
+                <div class="skill-group">
+                    <h4>Técnicas / Software</h4>
+                    <div class="skill-list">
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Smart Plant Instrumentation (SPI)</span><span>95%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Sistemas DCS / ESD (Foxboro, Triconex)</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>AutoCAD & Diseño de Ingeniería</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Dimensionamiento de Instrumentos</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4>Gestión & Liderazgo</h4>
+                    <div class="skill-list">
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Gestión de Proyectos EPC</span><span>95%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Supervisión Técnica en Sitio</span><span>98%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="98%"></div></div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Coordinación de Equipos</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-bar-container">
+                            <div class="skill-info"><span>Control de Entregables Técnico</span><span>95%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="formacion">
+            <h3 class="section-title"><span>06.</span> Formación & Certificaciones</h3>
+            <div class="grid">
+                <div class="profile-card">
+                    <h4>Especialista en Control e Instrumentación</h4>
+                    <p class="exp-company">Universidad Pontificia Bolivariana (UPB)</p>
+                    <p class="exp-date">Bucaramanga, 2014</p>
+                </div>
+                <div class="profile-card">
+                    <h4>Ingeniero Electrónico</h4>
+                    <p class="exp-company">Universidad Pontificia Bolivariana (UPB)</p>
+                    <p class="exp-date">Bucaramanga, 2006</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL EVIDENCE SUGGESTION -->
+        <section>
+            <h3 class="section-title"><span>08.</span> Evidencia Visual Sugerida</h3>
+            <div class="visual-suggestions">
+                <p>Para potenciar este portafolio, se recomienda adjuntar las siguientes muestras digitales:</p>
+                <div class="tech-tags" style="justify-content: center; margin-top: 20px;">
+                    <span class="tag">Muestra de Lista de Instrumentos (Excel/SPI)</span>
+                    <span class="tag">Layout de Sala de Control (AutoCAD)</span>
+                    <span class="tag">Diagrama de Arquitectura DCS</span>
+                    <span class="tag">Data Sheets de Válvulas Críticas</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Juan Carlos Estupiñán Monsalve | Consultoría Senior en I&C</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Diseñado para excelencia en la industria Oil & Gas</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger skill bars animation if it's the skills section
+                    const bars = entry.target.querySelectorAll('.skill-progress');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Navigation active state
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
